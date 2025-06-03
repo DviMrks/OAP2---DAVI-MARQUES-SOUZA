@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Davi Marques Souza">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Hand:wght@400..700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>Estilos de Decoração</title>
+</head>
+
+<body>
+    <main>
+        <header>
+            <img src="images/Logo4.png" alt="Logo">
+            <nav>
+                <ul>
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+                    <li>
+                        <a href="industrial.html">Industrial</a>
+                    </li>
+                    <li>
+                        <a href="minimalista.html">Minimalista</a>
+                    </li>
+                    <li>
+                        <a href="rustica.html">Rustica</a>
+                    </li>
+                    <li>
+                        <a href="contatos.html">Contatos</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <section>
+            <div class="list">
+
+                <div class="item active">
+                    <a href="industrial.html" target="_blank" class="item-link">
+                        <div class="dec-image">
+                            <img src="images/industrial.jpeg" alt="industrial">
+                        </div>
+                    </a>
+                </div>
+                <div class="content">
+                    <p class="dec-information">
+                        Espaços abertos
+                    </p>
+                    <h2>
+                        Industrial
+                    </h2>
+                    <p class="description">
+                        A decoração no estilo industrial é inspirada em fábricas e lofts urbanos, combinando elementos
+                        brutos e funcionais com um visual moderno e despojado.
+                    </p>
+                </div>
+
+                <div class="item">
+                    <a href="minimalista.html" target="_blank" class="item-link">
+                        <div class="dec-image">
+                            <img src="images/minimalista.jpeg" alt="industrial">
+                        </div>
+                    </a>
+                </div>
+                <div class="content">
+                    <p class="dec-information">
+                        Espaços grandes
+                    </p>
+                    <h2>
+                        Minimalista
+                    </h2>
+                    <p class="description">
+                        A decoração minimalista é a arte de "menos é mais", criando ambientes serenos e funcionais através da pureza de formas e 
+                        da eliminação do excesso. Caracteriza-se por linhas limpas, espaços amplos e uma paleta de cores neutras
+                    </p>
+                </div>
+
+                <div class="item">
+                    <a href="rustica.html" target="_blank" class="item-link">
+                        <div class="dec-image">
+                            <img src="images/rustica.jpeg" alt="industrial">
+                        </div>
+                    </a>
+                </div>
+                <div class="content">
+                    <p class="dec-information">
+                        Espaços fechados
+                    </p>
+                    <h2>
+                        Rústico
+                    </h2>
+                    <p class="description">
+                        A decoração rústica é um convite ao calor acolhedor do campo, celebrando a beleza natural dos materiais em seu estado mais autêntico. 
+                        Madeiras maciças com veias aparentes e superfícies não tratadas dominam os ambientes.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="arrows">
+                <button><img src="images/seta.png" alt="seta esquerda"></button>
+                <button><img src="images/seta.png" alt="seta direita"></button>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contato</h3>
+                <p>Davi.marques2004@hotmail.com</p>
+                <p>(27) 99956-6632</p>
+                <p>Esse site visa apresentar brevemente as decorações contêmporaneas mais utilizadas no nomento, a página possui um Home que direciona para as demais páginas com um texto corrido de cada decoração apresentada.</p>
+            </div>
+
+            <div class="footer-copyright">
+            <p>&copy; 2025 Decorações Modernas - estilos . Todos os direitos reservados.</p>
+        </div>
+
+        </section>
+    </main>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const items = document.querySelectorAll('.item');
+        const contents = document.querySelectorAll('.content');
+        const leftBtn = document.querySelector('.arrows button:nth-child(1)');
+        const rightBtn = document.querySelector('.arrows button:nth-child(2)');
+        let currentIndex = 0;
+
+        function showItem(index) {
+            // Esconde todos os itens e conteúdos
+            items.forEach(item => item.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Mostra apenas o item e conteúdo atual
+            items[index].classList.add('active');
+            contents[index].classList.add('active');
+        }
+
+        // Inicializa mostrando o primeiro item
+        showItem(currentIndex);
+
+        // Evento para a seta direita (próximo)
+        rightBtn.addEventListener('click', function() {
+            currentIndex = (currentIndex + 1) % items.length;
+            showItem(currentIndex);
+        });
+
+        // Evento para a seta esquerda (anterior)
+        leftBtn.addEventListener('click', function() {
+            currentIndex = (currentIndex - 1 + items.length) % items.length;
+            showItem(currentIndex);
+        });
+    });
+</script>
+</body>
+</html>
